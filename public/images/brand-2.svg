@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="54" fill="#ffffff" stroke="#1c69d4" stroke-width="4"/>
+<circle cx="60" cy="60" r="44" fill="#1c69d4" opacity="0.10"/>
+<text x="60" y="76" font-size="46" font-family="Microsoft YaHei, sans-serif" font-weight="bold" fill="#1c69d4" text-anchor="middle">宝</text>
+</svg>

@@ -1,0 +1,132 @@
+/*
+ * 瓜子二手车 - 主样式
+ * 姓名：鲁家祺  学号：24001010920  时间：2026-11
+ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #222; background: #f6f7f9; font-size: 14px; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* 顶部导航 */
+.lu-header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.06); position: sticky; top: 0; z-index: 50; }
+.lu-header-inner { max-width: 1200px; margin: 0 auto; height: 72px; display: flex; align-items: center; gap: 32px; padding: 0 20px; }
+.lu-logo img { height: 44px; }
+.lu-nav { display: flex; gap: 26px; flex: 1; }
+.lu-nav a { font-size: 15px; color: #333; padding: 24px 0; position: relative; }
+.lu-nav a:hover, .lu-nav a.active { color: #f26522; }
+.lu-nav a.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #f26522; }
+.lu-header-right { display: flex; align-items: center; gap: 16px; }
+.lu-btn { display: inline-block; border: 0; cursor: pointer; font-size: 14px; padding: 9px 18px; border-radius: 5px; }
+.lu-btn-orange { background: #f26522; color: #fff; }
+.lu-btn-orange:hover { background: #dc5617; }
+.lu-btn-ghost { background: #fff; border: 1px solid #ddd; color: #333; }
+.lu-btn-ghost:hover { border-color: #f26522; color: #f26522; }
+.lu-user { color: #f26522; font-weight: bold; }
+
+/* 搜索 */
+.lu-search { display: flex; max-width: 420px; }
+.lu-search input { flex: 1; border: 2px solid #f26522; border-right: 0; border-radius: 5px 0 0 5px; padding: 9px 12px; font-size: 14px; outline: none; }
+.lu-search button { background: #f26522; color: #fff; border: 0; padding: 0 20px; border-radius: 0 5px 5px 0; cursor: pointer; }
+
+/* 主体/页脚 */
+.lu-main { min-height: 60vh; }
+.lu-footer { background: #222; color: #aaa; margin-top: 48px; padding: 32px 20px; text-align: center; font-size: 13px; }
+.lu-footer p { margin: 6px 0; }
+
+/* 首页轮播 */
+.lu-hero { position: relative; max-width: 1200px; margin: 20px auto 0; border-radius: 10px; overflow: hidden; height: 380px; }
+.lu-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.lu-slide.active { opacity: 1; }
+.lu-slide img { width: 100%; height: 100%; object-fit: cover; }
+.lu-slide-text { position: absolute; left: 56px; top: 88px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.lu-slide-text h2 { font-size: 34px; margin-bottom: 14px; }
+.lu-slide-text p { font-size: 17px; }
+.lu-dots { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.lu-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.6); cursor: pointer; }
+.lu-dot.active { background: #f26522; animation: luPulse 1.5s infinite; }
+@keyframes luPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes luFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.lu-fade { animation: luFade .5s ease-in; }
+
+/* 品牌入口 */
+.lu-section { max-width: 1200px; margin: 28px auto; padding: 0 20px; }
+.lu-section-title { font-size: 21px; font-weight: bold; margin: 18px 0; padding-left: 12px; border-left: 4px solid #f26522; }
+.lu-brands { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; }
+.lu-brand { background: #fff; border-radius: 8px; padding: 12px 6px; text-align: center; transition: transform .3s ease, box-shadow .3s ease; }
+.lu-brand:hover { transform: translateY(-5px); box-shadow: 0 8px 18px rgba(0,0,0,.1); }
+.lu-brand img { width: 58px; height: 58px; margin: 0 auto 6px; }
+.lu-brand span { font-size: 13px; }
+
+/* 车源卡片 */
+.lu-cars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.lu-card { background: #fff; border-radius: 8px; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; }
+.lu-card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,.13); }
+.lu-card img { width: 100%; height: 168px; object-fit: cover; background: #eef2f6; }
+.lu-card-body { padding: 12px 14px; }
+.lu-card-title { font-size: 15px; font-weight: bold; height: 22px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lu-card-meta { color: #888; font-size: 12px; margin: 8px 0; }
+.lu-card-price { color: #f26522; font-size: 19px; font-weight: bold; }
+.lu-card-price small { font-size: 12px; font-weight: normal; }
+
+/* 列表页 */
+.lu-list-layout { display: grid; grid-template-columns: 230px 1fr; gap: 20px; }
+.lu-filter { background: #fff; border-radius: 8px; padding: 18px; height: fit-content; }
+.lu-filter h3 { font-size: 15px; margin-bottom: 10px; }
+.lu-filter-group { border-top: 1px solid #eee; padding: 12px 0; }
+.lu-filter-group label { display: block; padding: 5px 0; cursor: pointer; }
+.lu-pagination { display: flex; justify-content: center; gap: 8px; margin: 26px 0; }
+.lu-pagination button { border: 1px solid #ddd; background: #fff; padding: 7px 14px; border-radius: 4px; cursor: pointer; }
+.lu-pagination button.active { background: #f26522; color: #fff; border-color: #f26522; }
+
+/* 详情页 */
+.lu-detail-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; background: #fff; padding: 24px; border-radius: 8px; }
+.lu-detail-main img { width: 100%; border-radius: 6px; }
+.lu-thumbs { display: flex; gap: 8px; margin-top: 10px; }
+.lu-thumbs img { width: 78px; height: 54px; object-fit: cover; cursor: pointer; border: 2px solid transparent; border-radius: 4px; }
+.lu-thumbs img.active { border-color: #f26522; }
+.lu-detail-info h1 { font-size: 24px; margin-bottom: 12px; }
+.lu-detail-price { color: #f26522; font-size: 32px; font-weight: bold; margin: 12px 0; }
+.lu-spec { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+.lu-spec div { background: #f6f7f9; padding: 10px; border-radius: 5px; }
+.lu-spec span { color: #888; font-size: 12px; display: block; }
+.lu-tabs { display: flex; border-bottom: 2px solid #eee; margin: 20px 0 12px; }
+.lu-tabs button { border: 0; background: none; padding: 10px 22px; font-size: 15px; cursor: pointer; }
+.lu-tabs button.active { color: #f26522; border-bottom: 2px solid #f26522; }
+.lu-tab-panel { display: none; line-height: 1.9; }
+.lu-tab-panel.active { display: block; }
+
+/* 表单 */
+.lu-form-wrap { max-width: 460px; margin: 42px auto; background: #fff; padding: 32px; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.07); }
+.lu-form-wrap h2 { text-align: center; margin-bottom: 24px; color: #f26522; }
+.lu-field { margin-bottom: 16px; }
+.lu-field label { display: block; margin-bottom: 6px; color: #555; }
+.lu-field input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; outline: none; }
+.lu-field input:focus { border-color: #f26522; }
+.lu-error { color: #e33; font-size: 12px; min-height: 16px; }
+.lu-form-wrap .lu-btn-orange { width: 100%; padding: 12px; font-size: 16px; margin-top: 8px; }
+.lu-form-tip { text-align: center; margin-top: 16px; color: #888; font-size: 13px; }
+
+/* 个人中心 */
+.lu-profile { max-width: 900px; margin: 28px auto; }
+.lu-profile-card { background: #fff; border-radius: 8px; padding: 24px; display: flex; gap: 24px; align-items: center; }
+.lu-avatar { width: 84px; height: 84px; border-radius: 50%; background: #f26522; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 34px; }
+
+/* 后台 */
+.lu-admin-layout { display: grid; grid-template-columns: 210px 1fr; min-height: 70vh; }
+.lu-sidebar { background: #2b3240; color: #d8dee9; padding: 18px 0; }
+.lu-sidebar h3 { text-align: center; margin-bottom: 18px; color: #fff; }
+.lu-sidebar a { display: block; padding: 13px 24px; }
+.lu-sidebar a:hover, .lu-sidebar a.active { background: #3c4659; color: #ff9a5c; }
+.lu-admin-main { padding: 22px; background: #f6f7f9; }
+.lu-admin-table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 14px; }
+.lu-admin-table th, .lu-admin-table td { border: 1px solid #e8eaee; padding: 9px 10px; text-align: left; font-size: 13px; }
+.lu-admin-table th { background: #eef2f7; }
+.lu-admin-table td img { width: 70px; height: 44px; object-fit: cover; border-radius: 3px; }
+.lu-stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.lu-stat-card { background: #fff; border-radius: 8px; padding: 20px; }
+.lu-stat-card b { display: block; font-size: 30px; color: #f26522; margin-top: 8px; }
+.lu-chart { height: 340px; background: #fff; border-radius: 8px; margin-top: 18px; padding: 12px; }
+.lu-toolbar { display: flex; gap: 10px; margin-bottom: 12px; }
+.lu-toolbar input { padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; }
+.lu-msg { padding: 10px 14px; background: #fff4ec; border-left: 4px solid #f26522; margin: 10px 0; border-radius: 4px; line-height: 1.7; white-space: pre-wrap; }

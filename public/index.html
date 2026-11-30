@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首页 - 瓜子二手车</title>
+<link rel="stylesheet" href="/css/lujiaqi.css">
+</head>
+<body>
+<!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
+<div id="luHeader"></div>
+<div class="lu-main">
+<div class="lu-hero">
+  <div class="lu-slide active"><img src="/images/car-1.svg" alt="推荐车源1"><div class="lu-slide-text"><h2>好车不贵 · 放心购买</h2><p>专业检测，每一辆车都值得信赖</p></div></div>
+  <div class="lu-slide"><img src="/images/car-5.svg" alt="推荐车源2"><div class="lu-slide-text"><h2>品质二手车 · 超值精选</h2><p>海量车源，总有一款适合你</p></div></div>
+  <div class="lu-slide"><img src="/images/car-7.svg" alt="推荐车源3"><div class="lu-slide-text"><h2>新能源好车 · 绿色出行</h2><p>续航扎实，用车无忧</p></div></div>
+  <div class="lu-dots"><span class="lu-dot active"></span><span class="lu-dot"></span><span class="lu-dot"></span></div>
+</div>
+<div class="lu-section">
+  <h2 class="lu-section-title">热门品牌</h2>
+  <div class="lu-brands" id="luBrands"></div>
+</div>
+<div class="lu-section">
+  <h2 class="lu-section-title">为你推荐</h2>
+  <div class="lu-cars" id="luCars"></div>
+  <div style="text-align:center;margin-top:22px"><a class="lu-btn lu-btn-ghost" href="/list.html">查看全部车源</a></div>
+</div></div>
+<div id="luFooter"></div>
+<script src="/js/common.js"></script>
+<script>
+let slides=document.querySelectorAll('.lu-slide'), dots=document.querySelectorAll('.lu-dot'), cur=0, timer;
+function go(i){ slides[cur].classList.remove('active'); dots[cur].classList.remove('active'); cur=i; slides[cur].classList.add('active'); dots[cur].classList.add('active'); }
+function play(){ timer=setInterval(()=>go((cur+1)%slides.length),4000); }
+dots.forEach((d,i)=>d.onclick=()=>{clearInterval(timer);go(i);play();});
+document.querySelector('.lu-hero').onmouseenter=()=>clearInterval(timer);
+document.querySelector('.lu-hero').onmouseleave=play;
+play();
+(async()=>{
+  const b=await luFetch('/api/brands/list');
+  document.getElementById('luBrands').innerHTML=b.data.slice(0,8).map(x=>`<a class="lu-brand" href="/list.html?brand=${x.id}"><img src="${x.logo}" alt="${x.name}"><span>${x.name}</span></a>`).join('');
+  const r=await luFetch('/api/cars/list?page=1&size=8');
+  document.getElementById('luCars').innerHTML=r.data.list.map(c=>`<a class="lu-card" href="/detail.html?id=${c.id}"><img src="${c.cover}" alt="${c.title}" loading="lazy"><div class="lu-card-body"><div class="lu-card-title">${c.title}</div><div class="lu-card-meta">${c.year}年 · ${c.mileage}万公里 · ${c.city}</div><div class="lu-card-price">${luMoney(c.price)}</div></div></a>`).join('');
+})();
+</script>
+<script>luMount('index');</script>
+</body>
+</html>

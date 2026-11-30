@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>车源详情 - 瓜子二手车</title>
+<link rel="stylesheet" href="/css/lujiaqi.css">
+</head>
+<body>
+<!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
+<div id="luHeader"></div>
+<div class="lu-main">
+<div class="lu-section" id="luDetail"></div></div>
+<div id="luFooter"></div>
+<script src="/js/common.js"></script>
+<script>
+(async()=>{
+ const id=new URLSearchParams(location.search).get('id')||1;
+ const d=(await luFetch('/api/cars/detail?id='+id)).data;
+ if(!d.car){document.getElementById('luDetail').innerHTML='<p>车源不存在</p>';return;}
+ const c=d.car;
+ document.getElementById('luDetail').innerHTML=`
+ <div class="lu-detail-grid">
+  <div class="lu-detail-main"><img id="luMainImg" src="${c.cover}" alt="${c.title}">
+   <div class="lu-thumbs">
+    ${['/images/car-1.svg','/images/car-2.svg','/images/car-3.svg','/images/car-4.svg'].map((p,i)=>`<img src="${p}" class="${i===0?'active':''}" onclick="document.getElementById('luMainImg').src='${p}';document.querySelectorAll('.lu-thumbs img').forEach(x=>x.classList.remove('active'));this.classList.add('active')">`).join('')}
+   </div>
+  </div>
+  <div class="lu-detail-info">
+   <h1>${c.title}</h1>
+   <div class="lu-detail-price">${luMoney(c.price)}</div>
+   <div class="lu-spec">
+    <div><span>上牌时间</span>${c.year}年</div><div><span>行驶里程</span>${c.mileage}万公里</div>
+    <div><span>所在城市</span>${c.city}</div><div><span>车辆品牌</span>${c.brand_name}</div>
+   </div>
+   <button class="lu-btn lu-btn-orange" id="luFavBtn">收藏此车</button>
+   <a class="lu-btn lu-btn-ghost" href="/list.html">返回列表</a>
+  </div>
+ </div>
+ <div style="background:#fff;padding:20px;margin-top:18px;border-radius:8px">
+  <div class="lu-tabs"><button class="active" data-t="0">车辆参数</button><button data-t="1">车况说明</button><button data-t="2">相关推荐</button></div>
+  <div class="lu-tab-panel active" data-p="0"><p>品牌：${c.brand_name}　车型：${c.title}</p><p>上牌年份：${c.year}年　行驶里程：${c.mileage}万公里　所属城市：${c.city}</p></div>
+  <div class="lu-tab-panel" data-p="1"><p>${c.description}</p></div>
+  <div class="lu-tab-panel" data-p="2"><div class="lu-cars" style="grid-template-columns:repeat(3,1fr)">${d.related.map(r=>`<a class="lu-card" href="/detail.html?id=${r.id}"><img src="${r.cover}"><div class="lu-card-body"><div class="lu-card-title">${r.title}</div><div class="lu-card-price">${luMoney(r.price)}</div></div></a>`).join('')}</div></div>
+ </div>`;
+ document.querySelectorAll('.lu-tabs button').forEach(b=>b.onclick=()=>{
+   document.querySelectorAll('.lu-tabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+   document.querySelectorAll('.lu-tab-panel').forEach(p=>p.classList.toggle('active',p.dataset.p===b.dataset.t));
+ });
+ document.getElementById('luFavBtn').onclick=async()=>{
+   if(!luToken()){alert('请先登录');location.href='/login.html';return;}
+   const r=await luFetch('/api/favorite/add',{method:'POST',body:{carId:c.id}});
+   alert(r.code===0?'收藏成功':'收藏失败'); luStorage.addFavorite(c.id);
+ };
+})();
+</script>
+<script>luMount('list');</script>
+</body>
+</html>
