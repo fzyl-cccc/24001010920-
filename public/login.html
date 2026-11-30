@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 - 瓜子二手车</title>
+<link rel="stylesheet" href="/css/lujiaqi.css">
+</head>
+<body>
+<!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
+<div id="luHeader"></div>
+<div class="lu-main">
+<div class="lu-form-wrap"><h2>用户登录</h2>
+<form id="luForm">
+<div class="lu-field"><label>用户名</label><input id="luUsername" autocomplete="username" placeholder="4-16位字母数字"></div>
+<div class="lu-field"><label>密码</label><input id="luPassword" type="password" autocomplete="current-password" placeholder="至少8位"></div>
+<div class="lu-error" id="luError"></div>
+<button class="lu-btn lu-btn-orange" type="submit">登录</button>
+</form>
+<p class="lu-form-tip">还没有账号？<a href="/register.html" style="color:#f26522">立即注册</a></p>
+<p class="lu-form-tip">测试账号：lujiaqi / 12345678</p></div></div>
+<div id="luFooter"></div>
+<script src="/js/common.js"></script>
+<script>
+document.getElementById('luForm').onsubmit=async e=>{
+ e.preventDefault();
+ const username=document.getElementById('luUsername').value.trim(), password=document.getElementById('luPassword').value;
+ if(!/^[a-zA-Z0-9]{4,16}$/.test(username)){document.getElementById('luError').textContent='用户名需4-16位字母数字';return;}
+ if(password.length<8){document.getElementById('luError').textContent='密码至少8位';return;}
+ const r=await luFetch('/api/user/login',{method:'POST',body:{username,password}});
+ if(r.code===0){luStorage.set('token',r.data.token);luStorage.set('user',r.data.user);location.href='/index.html';}
+ else document.getElementById('luError').textContent=r.message;
+};
+</script>
+<script>luMount('');</script>
+</body>
+</html>

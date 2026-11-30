@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>搜索 - 瓜子二手车</title>
+<link rel="stylesheet" href="/css/lujiaqi.css">
+</head>
+<body>
+<!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
+<div id="luHeader"></div>
+<div class="lu-main">
+<div class="lu-section">
+<h2 class="lu-section-title">搜索车源</h2>
+<div class="lu-toolbar"><input id="luKw" placeholder="输入品牌或车型关键词" style="flex:1"><button class="lu-btn lu-btn-orange" id="luBtn">搜索</button></div>
+<p id="luHistory" style="color:#888;margin:8px 0"></p>
+<div class="lu-cars" id="luCars"></div></div></div>
+<div id="luFooter"></div>
+<script src="/js/common.js"></script>
+<script>
+const h=luStorage.get('history',[]);
+document.getElementById('luHistory').textContent=h.length?'搜索历史：'+h.join('、'):'';
+async function doSearch(){
+ const kw=document.getElementById('luKw').value.trim(); luStorage.addHistory(kw);
+ const d=(await luFetch('/api/cars/search?kw='+encodeURIComponent(kw))).data;
+ document.getElementById('luCars').innerHTML=d.list.map(c=>`<a class="lu-card" href="/detail.html?id=${c.id}"><img src="${c.cover}"><div class="lu-card-body"><div class="lu-card-title">${c.title}</div><div class="lu-card-price">${luMoney(c.price)}</div></div></a>`).join('')||'<p>没有找到匹配车源</p>';
+}
+document.getElementById('luBtn').onclick=doSearch;
+document.getElementById('luKw').onkeydown=e=>{if(e.key==='Enter')doSearch();};
+doSearch();
+</script>
+<script>luMount('search');</script>
+</body>
+</html>

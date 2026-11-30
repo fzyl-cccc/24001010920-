@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的收藏 - 瓜子二手车</title>
+<link rel="stylesheet" href="/css/lujiaqi.css">
+</head>
+<body>
+<!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
+<div id="luHeader"></div>
+<div class="lu-main">
+<div class="lu-section"><h2 class="lu-section-title">我的收藏（本地）</h2>
+<div class="lu-cars" id="luCars" style="grid-template-columns:repeat(3,1fr)"></div></div></div>
+<div id="luFooter"></div>
+<script src="/js/common.js"></script>
+<script>
+(async()=>{
+ const ids=luStorage.get('favorites',[]);
+ const all=(await luFetch('/api/cars/list?page=1&size=50')).data.list;
+ const list=all.filter(c=>ids.includes(c.id));
+ document.getElementById('luCars').innerHTML=list.length?list.map(c=>`<div class="lu-card"><a href="/detail.html?id=${c.id}"><img src="${c.cover}"><div class="lu-card-body"><div class="lu-card-title">${c.title}</div><div class="lu-card-price">${luMoney(c.price)}</div></div></a><button class="lu-btn lu-btn-ghost" onclick="luStorage.removeFavorite(${c.id});location.reload()">移除</button></div>`).join(''):'<p>暂无本地收藏</p>';
+})();
+</script>
+<script>luMount('');</script>
+</body>
+</html>

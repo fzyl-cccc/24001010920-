@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人中心 - 瓜子二手车</title>
+<link rel="stylesheet" href="/css/lujiaqi.css">
+</head>
+<body>
+<!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
+<div id="luHeader"></div>
+<div class="lu-main">
+<div class="lu-section lu-profile">
+<div class="lu-profile-card"><div class="lu-avatar" id="luAvatar">鲁</div><div><h2 id="luName">—</h2><p id="luInfo" style="color:#888;margin-top:8px"></p></div></div>
+<h2 class="lu-section-title">我的收藏</h2>
+<div class="lu-cars" id="luFavs" style="grid-template-columns:repeat(3,1fr)"></div></div></div>
+<div id="luFooter"></div>
+<script src="/js/common.js"></script>
+<script>
+(async()=>{
+ if(!luToken()){location.href='/login.html';return;}
+ const u=(await luFetch('/api/user/profile')).data;
+ document.getElementById('luName').textContent=u.username;
+ document.getElementById('luInfo').textContent='手机号：'+u.phone+'　邮箱：'+u.email;
+ const f=(await luFetch('/api/favorite/list')).data;
+ document.getElementById('luFavs').innerHTML=f.length?f.map(c=>`<a class="lu-card" href="/detail.html?id=${c.id}"><img src="${c.cover}"><div class="lu-card-body"><div class="lu-card-title">${c.title}</div><div class="lu-card-price">${luMoney(c.price)}</div></div></a>`).join(''):'<p>暂无收藏，去列表页挑选喜欢的车吧</p>';
+})();
+</script>
+<script>luMount('');</script>
+</body>
+</html>
