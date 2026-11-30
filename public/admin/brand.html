@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品牌管理 - 瓜子二手车</title>
+<link rel="stylesheet" href="/css/lujiaqi.css">
+</head>
+<body>
+<!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
+<div id="luHeader" style="display:none"></div>
+<div class="lu-main">
+<div class="lu-admin-layout"><aside class="lu-sidebar"><h3>后台管理</h3>
+<a href="/admin/index.html" class="">仪表盘</a>
+<a href="/admin/car.html" class="">车源管理</a>
+<a href="/admin/brand.html" class="active">品牌管理</a>
+<a href="/admin/user.html" class="">用户管理</a>
+<a href="/index.html">返回前台</a></aside><div class="lu-admin-main"><h2>品牌管理</h2>
+<div class="lu-toolbar"><button class="lu-btn lu-btn-orange" id="luAdd">新增品牌</button></div>
+<table class="lu-admin-table"><thead><tr><th>ID</th><th>品牌名称</th><th>首字母</th><th>排序</th><th>操作</th></tr></thead><tbody id="luBody"></tbody></table></div></div>
+<div id="luFooter"></div>
+<script src="/js/common.js"></script>
+<script>
+async function load(){const d=await luFetch('/api/admin/brands');document.getElementById('luBody').innerHTML=d.data.map(b=>`<tr><td>${b.id}</td><td>${b.name}</td><td>${b.initial}</td><td>${b.sort}</td><td><button onclick="edit(${b.id},'${b.name}')">编辑</button> <button onclick="del(${b.id})">删除</button></td></tr>`).join('');}
+async function del(id){if(confirm('确认删除？')){await luFetch('/api/admin/brand/'+id,{method:'DELETE'});load();}}
+function edit(id,name){const n=prompt('品牌名称',name);if(n)luFetch('/api/admin/brand/'+id,{method:'PUT',body:{name:n,initial:n[0],sort:0}}).then(load);}
+document.getElementById('luAdd').onclick=()=>{const n=prompt('品牌名称');if(n)luFetch('/api/admin/brand',{method:'POST',body:{name:n}}).then(load);};
+if(!luToken())location.href='/login.html';else load();
+</script>
+<script>luMount('');</script>
+</body>
+</html>

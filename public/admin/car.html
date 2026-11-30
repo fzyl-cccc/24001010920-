@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>车源管理 - 瓜子二手车</title>
+<link rel="stylesheet" href="/css/lujiaqi.css">
+</head>
+<body>
+<!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
+<div id="luHeader" style="display:none"></div>
+<div class="lu-main">
+<div class="lu-admin-layout"><aside class="lu-sidebar"><h3>后台管理</h3>
+<a href="/admin/index.html" class="">仪表盘</a>
+<a href="/admin/car.html" class="active">车源管理</a>
+<a href="/admin/brand.html" class="">品牌管理</a>
+<a href="/admin/user.html" class="">用户管理</a>
+<a href="/index.html">返回前台</a></aside><div class="lu-admin-main"><h2>车源管理</h2>
+<div class="lu-toolbar"><input id="luKw" placeholder="搜索车源"><button class="lu-btn lu-btn-orange" id="luBtn">搜索</button><button class="lu-btn lu-btn-ghost" id="luAdd">新增车源</button></div>
+<table class="lu-admin-table"><thead><tr><th>ID</th><th>标题</th><th>品牌</th><th>价格</th><th>里程</th><th>城市</th><th>操作</th></tr></thead><tbody id="luBody"></tbody></table>
+<div class="lu-pagination" id="luPager"></div></div></div>
+<div id="luFooter"></div>
+<script src="/js/common.js"></script>
+<script>
+let p=1;
+async function load(){
+ const d=(await luFetch(`/api/admin/cars?page=${p}&size=8&kw=${encodeURIComponent(document.getElementById('luKw').value)}`)).data;
+ document.getElementById('luBody').innerHTML=d.list.map(c=>`<tr><td>${c.id}</td><td>${c.title}</td><td>${c.brand_name}</td><td>${luMoney(c.price)}</td><td>${c.mileage}万km</td><td>${c.city}</td><td><button onclick="edit(${c.id})">编辑</button> <button onclick="del(${c.id})">删除</button></td></tr>`).join('');
+ let h='';for(let i=1;i<=Math.ceil(d.total/8);i++)h+=`<button class="${i===p?'active':''}" onclick="p=${i};load()">${i}</button>`;document.getElementById('luPager').innerHTML=h;
+}
+async function del(id){if(confirm('确认删除？')){await luFetch('/api/admin/car/'+id,{method:'DELETE'});load();}}
+function edit(id){const t=prompt('新标题');if(t)luFetch('/api/admin/car/'+id,{method:'PUT',body:{title:t,brand_id:1,price:10,mileage:1,year:2023,city:'北京'}}).then(load);}
+document.getElementById('luBtn').onclick=()=>{p=1;load();};
+document.getElementById('luAdd').onclick=()=>{const t=prompt('车源标题');if(t)luFetch('/api/admin/car',{method:'POST',body:{title:t,brand_id:1,price:9.9,mileage:2,year:2022,city:'北京'}}).then(load);};
+if(!luToken())location.href='/login.html';else load();
+</script>
+<script>luMount('');</script>
+</body>
+</html>

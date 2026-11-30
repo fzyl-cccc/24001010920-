@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户管理 - 瓜子二手车</title>
+<link rel="stylesheet" href="/css/lujiaqi.css">
+</head>
+<body>
+<!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
+<div id="luHeader" style="display:none"></div>
+<div class="lu-main">
+<div class="lu-admin-layout"><aside class="lu-sidebar"><h3>后台管理</h3>
+<a href="/admin/index.html" class="">仪表盘</a>
+<a href="/admin/car.html" class="">车源管理</a>
+<a href="/admin/brand.html" class="">品牌管理</a>
+<a href="/admin/user.html" class="active">用户管理</a>
+<a href="/index.html">返回前台</a></aside><div class="lu-admin-main"><h2>用户管理</h2>
+<div class="lu-toolbar"><button class="lu-btn lu-btn-orange" id="luAdd">新增用户</button></div>
+<table class="lu-admin-table"><thead><tr><th>ID</th><th>用户名</th><th>手机号</th><th>邮箱</th><th>注册时间</th><th>操作</th></tr></thead><tbody id="luBody"></tbody></table></div></div>
+<div id="luFooter"></div>
+<script src="/js/common.js"></script>
+<script>
+async function load(){const d=await luFetch('/api/admin/users');document.getElementById('luBody').innerHTML=d.data.map(u=>`<tr><td>${u.id}</td><td>${u.username}</td><td>${u.phone}</td><td>${u.email}</td><td>${u.created_at}</td><td><button onclick="edit(${u.id},'${u.phone}','${u.email}')">编辑</button> <button onclick="del(${u.id})">删除</button></td></tr>`).join('');}
+async function del(id){if(confirm('确认删除？')){await luFetch('/api/admin/user/'+id,{method:'DELETE'});load();}}
+function edit(id,phone,email){const p=prompt('手机号',phone);if(p!==null)luFetch('/api/admin/user/'+id,{method:'PUT',body:{phone:p,email:email}}).then(load);}
+document.getElementById('luAdd').onclick=()=>{const n=prompt('用户名');if(n)luFetch('/api/admin/user',{method:'POST',body:{username:n,password:'12345678'}}).then(load);};
+if(!luToken())location.href='/login.html';else load();
+</script>
+<script>luMount('');</script>
+</body>
+</html>

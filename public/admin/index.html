@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后台仪表盘 - 瓜子二手车</title>
+<link rel="stylesheet" href="/css/lujiaqi.css">
+</head>
+<body>
+<!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
+<div id="luHeader" style="display:none"></div>
+<div class="lu-main">
+<div class="lu-admin-layout"><aside class="lu-sidebar"><h3>后台管理</h3>
+<a href="/admin/index.html" class="active">仪表盘</a>
+<a href="/admin/car.html" class="">车源管理</a>
+<a href="/admin/brand.html" class="">品牌管理</a>
+<a href="/admin/user.html" class="">用户管理</a>
+<a href="/index.html">返回前台</a></aside><div class="lu-admin-main"><h2 style="margin-bottom:14px">数据仪表盘</h2>
+<div class="lu-stat-cards">
+<div class="lu-stat-card">车源总数<b id="luCars">0</b></div>
+<div class="lu-stat-card">注册用户<b id="luUsers">0</b></div>
+<div class="lu-stat-card">最近更新<b id="luUpdated">—</b></div></div>
+<div class="lu-chart" id="luChart"></div></div></div>
+<div id="luFooter"></div>
+<script src="/js/common.js"></script>
+<script src="/js/echarts.min.js"></script>
+<script>
+(async()=>{
+ if(!luToken()){location.href='/login.html';return;}
+ const d=(await luFetch('/api/admin/stat/overview')).data;
+ document.getElementById('luCars').textContent=d.totalCars;
+ document.getElementById('luUsers').textContent=d.totalUsers;
+ document.getElementById('luUpdated').textContent=d.updatedAt.slice(11,19);
+ const chart=echarts.init(document.getElementById('luChart'));
+ chart.setOption({title:{text:'各品牌车源数量（接口真实数据）',left:'center'},tooltip:{},xAxis:{type:'category',data:d.byBrand.map(x=>x.name)},yAxis:{type:'value'},series:[{type:'bar',data:d.byBrand.map(x=>x.value),itemStyle:{color:'#f26522'},barWidth:'40%'}]});
+})();
+</script>
+<script>luMount('');</script>
+</body>
+</html>
