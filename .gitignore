@@ -1,0 +1,8 @@
+node_modules/
+npm-cache/
+server.log
+backend/_tmp.html
+.DS_Store
+*.bak
+
+screenshots/
