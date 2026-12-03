@@ -135,9 +135,13 @@ app.get('/api/cars/list', (req, res) => {
   const size = Math.min(50, parseInt(req.query.size) || 8);
   const brand = req.query.brand || '';
   const kw = req.query.kw || '';
+  const priceMin = req.query.priceMin !== undefined && req.query.priceMin !== '' ? parseFloat(req.query.priceMin) : null;
+  const priceMax = req.query.priceMax !== undefined && req.query.priceMax !== '' ? parseFloat(req.query.priceMax) : null;
   let where = '1=1', args = [];
   if (brand) { where += ' AND brand_id = ?'; args.push(brand); }
   if (kw) { where += ' AND title LIKE ?'; args.push('%' + kw + '%'); }
+  if (priceMin !== null && !isNaN(priceMin)) { where += ' AND price > ?'; args.push(priceMin); }
+  if (priceMax !== null && !isNaN(priceMax)) { where += ' AND price <= ?'; args.push(priceMax); }
   const total = db.prepare(`SELECT COUNT(*) AS n FROM lu_cars WHERE ${where}`).get(...args).n;
   const rows = db.prepare(`SELECT c.*, b.name AS brand_name FROM lu_cars c LEFT JOIN lu_brands b ON c.brand_id=b.id WHERE ${where} ORDER BY c.id DESC LIMIT ? OFFSET ?`).all(...args, size, (page - 1) * size);
   ok(res, { total, page, size, list: rows });

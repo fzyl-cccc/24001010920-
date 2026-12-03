@@ -41,8 +41,16 @@ let pageNo=1, brand=new URLSearchParams(location.search).get('brand')||'', kw=''
   document.getElementById('luSearchBtn').onclick=()=>{kw=document.getElementById('luKw').value.trim();luStorage.addHistory(kw);pageNo=1;load();};
   load();
 })();
+function luPriceParams(){
+  const el=document.querySelector('[name=price]:checked');
+  const v=el?el.value:'';
+  if(v==='15') return '&priceMax=15';
+  if(v==='25') return '&priceMax=25';
+  if(v==='100') return '&priceMin=25';
+  return '';
+}
 async function load(){
-  const d=(await luFetch(`/api/cars/list?page=${pageNo}&size=8&brand=${brand}&kw=${encodeURIComponent(kw)}`)).data;
+  const d=(await luFetch(`/api/cars/list?page=${pageNo}&size=8&brand=${brand}&kw=${encodeURIComponent(kw)}${luPriceParams()}`)).data;
   document.getElementById('luCars').innerHTML=d.list.map(c=>`<a class="lu-card" href="/detail.html?id=${c.id}"><img src="${c.cover}" alt="${c.title}" loading="lazy"><div class="lu-card-body"><div class="lu-card-title">${c.title}</div><div class="lu-card-meta">${c.year}年 · ${c.mileage}万公里 · ${c.city}</div><div class="lu-card-price">${luMoney(c.price)}</div></div></a>`).join('')||'<p>暂无匹配车源</p>';
   const pages=Math.ceil(d.total/d.size)||1;
   let html=''; for(let i=1;i<=pages;i++) html+=`<button class="${i===pageNo?'active':''}" onclick="pageNo=${i};load()">${i}</button>`;
