@@ -45,8 +45,9 @@
     if (el.textContent.trim() === '登录' && el.tagName === 'A') {
       el.href = '/login.html';
     }
-    if (el.textContent.trim() === '登录' && el.tagName === 'BUTTON') {
+    if (el.textContent.trim() === '登录' && (el.tagName === 'BUTTON' || el.tagName === 'DIV')) {
       el.onclick = () => location.href = '/login.html';
+      el.style.cursor = 'pointer';
     }
   });
   // 品牌入口链接
