@@ -1,0 +1,177 @@
+/*
+ * 瓜子二手车官网风格样式（模仿模板）
+ * 姓名：鲁家祺  学号：24001010920  时间：2026-11
+ * 参考：https://www.guazi.com/  主色 #1AAC72，点缀 #FF4D18
+ */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; color:#303745; background:#f6f7fb; font-size:14px; }
+a { color:inherit; text-decoration:none; }
+ul { list-style:none; }
+img { display:block; max-width:100%; }
+
+/* 顶部工具条 */
+.gz-utilbar { background:#fff; border-bottom:1px solid #eef0f4; }
+.gz-utilbar-inner { max-width:1200px; margin:auto; height:44px; display:flex; align-items:center; gap:22px; padding:0 16px; font-size:13px; }
+.gz-city { color:#5f6670; cursor:pointer; }
+.gz-city b { color:#303745; }
+.gz-logo img { height:30px; }
+.gz-search { flex:0 0 200px; margin-left:10px; }
+.gz-search input { width:100%; border:1px solid #d8dde5; border-radius:18px; padding:6px 14px; outline:none; font-size:13px; background:#f6f7fb; }
+.gz-util-right { margin-left:auto; display:flex; align-items:center; gap:18px; color:#5f6670; }
+.gz-util-right span { cursor:pointer; }
+.gz-login { background:#1aac72; color:#fff !important; padding:7px 20px; border-radius:18px; }
+
+/* 主导航 */
+.gz-navbar { background:#fff; border-bottom:2px solid #1aac72; }
+.gz-navbar-inner { max-width:1200px; margin:auto; height:48px; display:flex; align-items:center; gap:36px; padding:0 16px; }
+.gz-navbar a { font-size:15px; color:#303745; height:48px; line-height:48px; position:relative; }
+.gz-navbar a.active, .gz-navbar a:hover { color:#1aac72; font-weight:bold; }
+.gz-navbar a.active::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:#1aac72; }
+.gz-nav-sell { margin-left:auto; color:#ff4d18 !important; font-weight:bold; }
+
+/* Banner */
+.gz-banner { max-width:1200px; margin:16px auto 0; height:360px; border-radius:12px; overflow:hidden; position:relative;
+  background:linear-gradient(135deg,#dff5ec 0%,#eaf7ff 55%,#f6fbff 100%); }
+.gz-banner-slogan { position:absolute; left:60px; top:52px; z-index:2; }
+.gz-banner-slogan .small { color:#ff4d18; font-size:26px; font-weight:bold; transform:rotate(-6deg); display:inline-block; }
+.gz-banner-slogan h1 { color:#0b9d5b; font-size:46px; line-height:1.2; margin-top:10px; letter-spacing:2px; }
+.gz-banner-slogan p { color:#7b96a8; margin-top:16px; font-size:15px; }
+.gz-banner-car { position:absolute; right:60px; top:20px; width:420px; height:320px; object-fit:contain; }
+
+/* 悬浮筛选卡片 */
+.gz-panel-wrap { max-width:1200px; margin:-70px auto 0; position:relative; z-index:5; display:grid; grid-template-columns:1.6fr 1fr; gap:16px; padding:0 16px; }
+.gz-panel { background:#fff; border-radius:10px; box-shadow:0 6px 24px rgba(0,0,0,.08); padding:20px 24px; }
+.gz-panel h2 { font-size:18px; color:#303745; margin-bottom:14px; }
+.gz-panel h2 em { font-style:normal; color:#1aac72; }
+.gz-filter-row { display:flex; align-items:center; gap:14px; margin-bottom:14px; font-size:13px; }
+.gz-filter-label { color:#8f96a0; width:56px; flex:none; }
+.gz-chips { display:flex; flex-wrap:wrap; gap:12px; }
+.gz-chip { padding:4px 12px; border-radius:14px; cursor:pointer; color:#5f6670; border:1px solid transparent; }
+.gz-chip.active, .gz-chip:hover { color:#0b9d5b; border-color:#1aac72; background:#eafaf3; }
+.gz-sell-form input { width:100%; border:1px solid #d8dde5; border-radius:5px; padding:9px 12px; margin-bottom:10px; outline:none; }
+.gz-sell-form input:focus { border-color:#1aac72; }
+.gz-code-row { display:flex; gap:8px; }
+.gz-code-row button { white-space:nowrap; background:#fff; border:1px solid #1aac72; color:#1aac72; border-radius:5px; padding:0 10px; cursor:pointer; }
+.gz-sell-btns { display:flex; gap:10px; margin-top:6px; }
+.gz-sell-btns button { flex:1; border:0; border-radius:5px; padding:10px; cursor:pointer; font-size:14px; }
+.gz-btn-outline { background:#eafaf3; color:#0b9d5b; border:1px solid #1aac72 !important; }
+.gz-btn-solid { background:#1aac72; color:#fff; }
+.gz-sell-points { display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; font-size:12px; color:#5f6670; }
+.gz-sell-points i { color:#1aac72; font-style:normal; margin-right:4px; }
+
+/* 官方自营商城 */
+.gz-mall { max-width:1200px; margin:24px auto; padding:0 16px; }
+.gz-mall-box { background:linear-gradient(135deg,#d9f5e8,#eafaf3); border-radius:12px; padding:18px 22px; }
+.gz-mall-head { display:flex; align-items:center; justify-content:space-between; }
+.gz-mall-head h2 { color:#0b6e42; font-size:20px; }
+.gz-guarantees { display:flex; gap:16px; color:#0b9d5b; font-size:13px; }
+.gz-store { background:#fff; border-radius:8px; padding:12px; display:flex; gap:14px; margin-top:14px; }
+.gz-store img { width:150px; height:100px; object-fit:cover; border-radius:5px; }
+.gz-store h3 { font-size:15px; margin-bottom:6px; }
+.gz-store p { color:#8f96a0; font-size:12px; line-height:1.8; }
+.gz-cities { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0; font-size:12px; color:#5f6670; }
+.gz-cars { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.gz-card { background:#fff; border-radius:8px; overflow:hidden; border:1px solid #eef0f4; transition:transform .3s ease,box-shadow .3s ease; }
+.gz-card:hover { transform:translateY(-5px); box-shadow:0 10px 22px rgba(0,0,0,.1); }
+.gz-card img { width:100%; height:150px; object-fit:cover; }
+.gz-card-body { padding:10px 12px; }
+.gz-card-title { font-size:13px; height:36px; overflow:hidden; line-height:1.4; }
+.gz-card-meta { color:#8f96a0; font-size:12px; margin:6px 0; }
+.gz-tag { display:inline-block; background:#eafaf3; color:#0b9d5b; font-size:11px; padding:1px 6px; border-radius:3px; margin-right:4px; }
+.gz-price { color:#ff4d18; font-size:18px; font-weight:bold; }
+.gz-off { color:#8f96a0; font-size:11px; margin-left:6px; }
+
+/* 卖车宣传 */
+.gz-sell-banner { max-width:1200px; margin:20px auto; padding:0 16px; }
+.gz-sell-banner-inner { background:linear-gradient(90deg,#0b9d5b,#1aac72); color:#fff; border-radius:10px; padding:28px 36px; display:flex; align-items:center; justify-content:space-between; }
+.gz-sell-banner h2 { font-size:24px; }
+.gz-sell-banner button { background:#fff; color:#0b9d5b; border:0; border-radius:20px; padding:10px 26px; cursor:pointer; font-weight:bold; }
+
+/* 页脚 */
+.gz-footer { background:#1b2230; color:#8f96a0; padding:30px 16px; text-align:center; font-size:12px; }
+.gz-footer p { margin:6px 0; }
+.gz-footer a { color:#1aac72; }
+
+/* 列表页 */
+.gz-list-layout { max-width:1200px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:250px 1fr; gap:16px; }
+.gz-sidebar { background:#fff; border-radius:8px; padding:18px; height:fit-content; }
+.gz-sidebar h3 { font-size:15px; margin-bottom:10px; }
+.gz-filter-group { border-top:1px solid #eef0f4; padding:12px 0; }
+.gz-filter-group label { display:block; padding:5px 0; cursor:pointer; font-size:13px; }
+.gz-list-main { background:#fff; border-radius:8px; padding:18px; }
+.gz-toolbar { display:flex; gap:10px; margin-bottom:14px; }
+.gz-toolbar input { flex:1; border:1px solid #d8dde5; border-radius:5px; padding:9px 12px; outline:none; }
+.gz-toolbar button { background:#1aac72; color:#fff; border:0; border-radius:5px; padding:0 20px; cursor:pointer; }
+.gz-sort { display:flex; gap:16px; font-size:13px; color:#5f6670; padding:10px 0; border-bottom:1px solid #eef0f4; margin-bottom:14px; }
+.gz-sort span.active { color:#1aac72; font-weight:bold; }
+.gz-pager { display:flex; justify-content:center; gap:8px; margin:22px 0; }
+.gz-pager button { border:1px solid #d8dde5; background:#fff; padding:7px 14px; border-radius:4px; cursor:pointer; }
+.gz-pager button.active { background:#1aac72; color:#fff; border-color:#1aac72; }
+
+/* 详情页 */
+.gz-detail { max-width:1200px; margin:20px auto; padding:0 16px; }
+.gz-detail-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:20px; background:#fff; border-radius:8px; padding:22px; }
+.gz-detail-main img { width:100%; border-radius:6px; }
+.gz-detail-thumbs { display:flex; gap:8px; margin-top:10px; }
+.gz-detail-thumbs img { width:90px; height:62px; object-fit:cover; border:2px solid transparent; cursor:pointer; border-radius:4px; }
+.gz-detail-thumbs img.active { border-color:#1aac72; }
+.gz-detail-info h1 { font-size:22px; }
+.gz-detail-price { color:#ff4d18; font-size:32px; font-weight:bold; margin:12px 0; }
+.gz-spec { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:16px 0; }
+.gz-spec div { background:#f6f7fb; padding:10px; border-radius:5px; }
+.gz-spec span { color:#8f96a0; font-size:12px; display:block; }
+.gz-btn { border:0; border-radius:5px; padding:11px 24px; cursor:pointer; font-size:14px; }
+.gz-btn-green { background:#1aac72; color:#fff; }
+.gz-btn-line { background:#fff; border:1px solid #1aac72; color:#0b9d5b; }
+.gz-tabs { display:flex; border-bottom:2px solid #eef0f4; margin:20px 0 12px; }
+.gz-tabs button { border:0; background:none; padding:10px 22px; font-size:15px; cursor:pointer; }
+.gz-tabs button.active { color:#1aac72; border-bottom:2px solid #1aac72; }
+.gz-panel-tab { display:none; line-height:1.9; }
+.gz-panel-tab.active { display:block; }
+
+/* 表单页 */
+.gz-form-wrap { max-width:440px; margin:40px auto; background:#fff; padding:32px; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,.06); }
+.gz-form-wrap h2 { text-align:center; color:#1aac72; margin-bottom:22px; }
+.gz-field { margin-bottom:15px; }
+.gz-field label { display:block; margin-bottom:6px; color:#5f6670; }
+.gz-field input { width:100%; border:1px solid #d8dde5; border-radius:5px; padding:10px 12px; outline:none; }
+.gz-field input:focus { border-color:#1aac72; }
+.gz-form-wrap .gz-btn-green { width:100%; margin-top:8px; }
+.gz-error { color:#e33; font-size:12px; min-height:16px; }
+.gz-tip { text-align:center; color:#8f96a0; margin-top:14px; font-size:13px; }
+
+/* 通用补充 */
+.gz-section-title { font-size:20px; color:#303745; margin:18px 0; padding-left:12px; border-left:4px solid #1aac72; }
+.gz-mall { max-width:1200px; margin:20px auto; padding:0 16px; }
+.gz-avatar { width:70px;height:70px;border-radius:50%;background:#1aac72;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px; }
+
+/* 问答中心 */
+.gz-faq { max-width:1200px; margin:26px auto; padding:0 16px; }
+.gz-faq-box { background:#fff; border-radius:10px; padding:24px; }
+.gz-faq-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.gz-faq-head h2 { font-size:21px; color:#303745; }
+.gz-faq-head p { color:#8f96a0; font-size:13px; margin-top:6px; }
+.gz-faq-tabs { display:flex; gap:20px; border-bottom:2px solid #eef0f4; margin-bottom:14px; flex-wrap:wrap; }
+.gz-faq-tabs span { padding:8px 4px; color:#5f6670; cursor:pointer; font-size:13px; }
+.gz-faq-tabs span.active { color:#1aac72; border-bottom:2px solid #1aac72; font-weight:bold; }
+.gz-faq-item { border-bottom:1px solid #eef0f4; padding:12px 0; }
+.gz-faq-q { font-weight:bold; color:#303745; }
+.gz-faq-q::before { content:'问'; display:inline-block; background:#1aac72; color:#fff; border-radius:3px; padding:1px 6px; font-size:12px; margin-right:8px; }
+.gz-faq-a { color:#5f6670; line-height:1.8; margin-top:8px; font-size:13px; }
+.gz-faq-a::before { content:'答'; display:inline-block; background:#eafaf3; color:#0b9d5b; border-radius:3px; padding:1px 6px; font-size:12px; margin-right:8px; }
+
+/* 精选车源 tab */
+.gz-featured { max-width:1200px; margin:26px auto; padding:0 16px; }
+.gz-featured-box { background:#fff; border-radius:10px; padding:20px; }
+.gz-featured-head { display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #eef0f4; padding-bottom:12px; margin-bottom:16px; }
+.gz-featured-title { background:#303745; color:#fff; padding:6px 14px; border-radius:5px; font-size:17px; }
+.gz-featured-title em { background:#1aac72; font-style:normal; padding:2px 6px; border-radius:3px; font-size:12px; margin-left:4px; }
+.gz-featured-tabs { display:flex; gap:22px; }
+.gz-featured-tabs span { cursor:pointer; color:#5f6670; font-size:14px; }
+.gz-featured-tabs span.active { color:#1aac72; font-weight:bold; }
+.gz-featured-sort { display:flex; gap:14px; font-size:12px; color:#8f96a0; }
+
+/* 悬浮顾问 */
+.gz-float { position:fixed; right:18px; bottom:80px; z-index:99; }
+.gz-float button { width:44px;height:44px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer;font-size:20px;margin-bottom:10px;color:#303745; }
+.gz-advisor { width:58px;height:58px;border-radius:50%;background:#1aac72;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.15); }
