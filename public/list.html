@@ -3,60 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>车源列表 - 瓜子二手车</title>
-<link rel="stylesheet" href="/css/lujiaqi.css">
+<title>二手车列表-瓜子二手车</title>
+<link rel="stylesheet" href="/css/guazi-official.css">
 </head>
 <body>
 <!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
-<div id="luHeader"></div>
-<div class="lu-main">
-<div class="lu-section">
-<h2 class="lu-section-title">车源列表</h2>
-<div class="lu-list-layout">
-  <aside class="lu-filter">
+<!-- 车源列表页：参考瓜子官网买车页模板 -->
+
+<div class="gz-utilbar"><div class="gz-utilbar-inner">
+  <a class="gz-logo" href="/index.html"><img src="/images/logo-official.png" alt="瓜子二手车"></a>
+  <span class="gz-city"><b>沈阳</b> ▾</span>
+  <div class="gz-search"><input id="gzTopKw" placeholder="搜索你想要的车型"></div>
+  <div class="gz-util-right"><span>Global</span><span>小程序</span><span>下载APP</span><a href="/login.html" class="gz-login">登录</a></div>
+</div></div>
+<div class="gz-navbar"><div class="gz-navbar-inner">
+  <a href="/index.html">首页</a><a href="/list.html">高价卖车</a>
+  <a href="/list.html" class="active">买车</a><a href="/list.html">直卖场</a>
+  <a href="/about.html">常见问题</a><a href="/about.html">关于我们</a>
+  <a href="/admin/index.html" class="gz-nav-sell">后台管理</a>
+</div></div>
+
+<div class="gz-list-layout">
+  <aside class="gz-sidebar">
     <h3>筛选条件</h3>
-    <div class="lu-filter-group"><h3>品牌</h3><div id="luBrandFilter"></div></div>
-    <div class="lu-filter-group"><h3>价格</h3>
-      <label><input type="radio" name="price" value="">不限</label>
-      <label><input type="radio" name="price" value="15">15万以下</label>
-      <label><input type="radio" name="price" value="25">25万以下</label>
-      <label><input type="radio" name="price" value="100">25万以上</label>
+    <div class="gz-filter-group"><h3>热门品牌</h3><div id="gzBrandFilter"></div></div>
+    <div class="gz-filter-group"><h3>价格</h3>
+      <label><input type="radio" name="price" value="" checked> 不限</label>
+      <label><input type="radio" name="price" value="5"> 5万以下</label>
+      <label><input type="radio" name="price" value="10"> 10万左右</label>
+      <label><input type="radio" name="price" value="15"> 15万左右</label>
+      <label><input type="radio" name="price" value="20"> 20万左右</label>
+      <label><input type="radio" name="price" value="30"> 30万左右</label>
+    </div>
+    <div class="gz-filter-group"><h3>级别</h3>
+      <label><input type="radio" name="level" checked> 不限</label>
+      <label><input type="radio" name="level"> 三厢车</label>
+      <label><input type="radio" name="level"> 两厢车</label>
+      <label><input type="radio" name="level"> SUV</label>
+      <label><input type="radio" name="level"> MPV</label>
+    </div>
+    <div class="gz-filter-group"><h3>能源类型</h3>
+      <label><input type="radio" name="energy" checked> 不限</label>
+      <label><input type="radio" name="energy"> 纯电动</label>
+      <label><input type="radio" name="energy"> 汽油</label>
+      <label><input type="radio" name="energy"> 插电混动</label>
     </div>
   </aside>
-  <div>
-    <div class="lu-toolbar"><input id="luKw" placeholder="输入关键词搜索车源"><button class="lu-btn lu-btn-orange" id="luSearchBtn">搜索</button></div>
-    <div class="lu-cars" id="luCars"></div>
-    <div class="lu-pagination" id="luPager"></div>
+
+  <div class="gz-list-main">
+    <div class="gz-toolbar"><input id="gzKw" placeholder="输入关键词搜索车源"><button id="gzBtn">搜索</button></div>
+    <div class="gz-sort"><span class="active">默认排序</span><span>最新上架</span><span>价格</span><span>车龄</span><span>里程</span></div>
+    <div class="gz-cars" id="gzCars"></div>
+    <div class="gz-pager" id="gzPager"></div>
   </div>
-</div></div></div>
-<div id="luFooter"></div>
+</div>
+
+<div class="gz-footer"><p>瓜子二手车网站设计与实现 · 高级网页设计I 三级项目</p><p>姓名：鲁家祺　学号：24001010920　参考原型：https://www.guazi.com/</p></div>
+
 <script src="/js/common.js"></script>
 <script>
 let pageNo=1, brand=new URLSearchParams(location.search).get('brand')||'', kw='';
+const presetPrice=new URLSearchParams(location.search).get('price')||'';
+if(presetPrice){
+  const el=document.querySelector(`[name=price][value="${presetPrice}"]`);
+  if(el) el.checked=true;
+}
 (async()=>{
   const b=await luFetch('/api/brands/list');
-  document.getElementById('luBrandFilter').innerHTML='<label><input type="radio" name="brand" value="">全部品牌</label>'+b.data.map(x=>`<label><input type="radio" name="brand" value="${x.id}" ${brand==x.id?'checked':''}>${x.name}</label>`).join('');
+  document.getElementById('gzBrandFilter').innerHTML='<label><input type="radio" name="brand" value="" checked> 全部品牌</label>'+b.data.map(x=>`<label><input type="radio" name="brand" value="${x.id}" ${brand==x.id?'checked':''}>${x.name}</label>`).join('');
   document.querySelectorAll('[name=brand]').forEach(el=>el.onchange=()=>{brand=el.value;pageNo=1;load();});
   document.querySelectorAll('[name=price]').forEach(el=>el.onchange=()=>{pageNo=1;load();});
-  document.getElementById('luSearchBtn').onclick=()=>{kw=document.getElementById('luKw').value.trim();luStorage.addHistory(kw);pageNo=1;load();};
+  document.getElementById('gzBtn').onclick=()=>{kw=document.getElementById('gzKw').value.trim();luStorage.addHistory(kw);pageNo=1;load();};
+  document.getElementById('gzTopKw').onkeydown=e=>{if(e.key==='Enter'){location.href='/search.html?kw='+encodeURIComponent(e.target.value);}};
   load();
 })();
-function luPriceParams(){
+function gzPriceParams(){
   const el=document.querySelector('[name=price]:checked');
   const v=el?el.value:'';
+  if(v==='5') return '&priceMax=5';
+  if(v==='10') return '&priceMax=10';
   if(v==='15') return '&priceMax=15';
-  if(v==='25') return '&priceMax=25';
-  if(v==='100') return '&priceMin=25';
+  if(v==='20') return '&priceMax=20';
+  if(v==='30') return '&priceMax=30';
   return '';
 }
 async function load(){
-  const d=(await luFetch(`/api/cars/list?page=${pageNo}&size=8&brand=${brand}&kw=${encodeURIComponent(kw)}${luPriceParams()}`)).data;
-  document.getElementById('luCars').innerHTML=d.list.map(c=>`<a class="lu-card" href="/detail.html?id=${c.id}"><img src="${c.cover}" alt="${c.title}" loading="lazy"><div class="lu-card-body"><div class="lu-card-title">${c.title}</div><div class="lu-card-meta">${c.year}年 · ${c.mileage}万公里 · ${c.city}</div><div class="lu-card-price">${luMoney(c.price)}</div></div></a>`).join('')||'<p>暂无匹配车源</p>';
+  const d=(await luFetch(`/api/cars/list?page=${pageNo}&size=8&brand=${brand}&kw=${encodeURIComponent(kw)}${gzPriceParams()}`)).data;
+  document.getElementById('gzCars').innerHTML=d.list.map((c,i)=>`<a class="gz-card" href="/detail.html?id=${c.id}">
+    <img src="/images/car-official-${i%6+1}.jpg" alt="${c.title}" loading="lazy">
+    <div class="gz-card-body"><div class="gz-card-title">${c.title}</div>
+    <div class="gz-card-meta">${c.year}年 | ${c.mileage}万公里 | ${c.city}</div>
+    <div><span class="gz-tag">已检测</span><span class="gz-tag">高保值</span></div>
+    <div class="gz-price">${luMoney(c.price)}<span class="gz-off">已减${(c.price*0.15).toFixed(2)}万</span></div>
+    </div></a>`).join('')||'<p style="padding:30px;color:#8f96a0">暂无匹配车源</p>';
   const pages=Math.ceil(d.total/d.size)||1;
-  let html=''; for(let i=1;i<=pages;i++) html+=`<button class="${i===pageNo?'active':''}" onclick="pageNo=${i};load()">${i}</button>`;
-  document.getElementById('luPager').innerHTML=html;
+  let html='';for(let i=1;i<=pages;i++)html+=`<button class="${i===pageNo?'active':''}" onclick="pageNo=${i};load()">${i}</button>`;
+  document.getElementById('gzPager').innerHTML=html;
 }
 </script>
-<script>luMount('list');</script>
 </body>
 </html>
