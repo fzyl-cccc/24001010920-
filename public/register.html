@@ -4,23 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>注册 - 瓜子二手车</title>
-<link rel="stylesheet" href="/css/lujiaqi.css">
+<link rel="stylesheet" href="/css/guazi-official.css">
 </head>
 <body>
 <!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
-<div id="luHeader"></div>
+<div class="gz-utilbar"><div class="gz-utilbar-inner">
+  <a class="gz-logo" href="/index.html"><img src="/images/logo-official.png" alt="瓜子二手车"></a>
+  <span class="gz-city"><b>沈阳</b> ▾</span>
+  <div class="gz-search"><input placeholder="搜索你想要的车型"></div>
+  <div class="gz-util-right"><span>Global</span><span>小程序</span><span>下载APP</span><a href="/login.html" class="gz-login">登录</a></div>
+</div></div>
+<div class="gz-navbar"><div class="gz-navbar-inner">
+  <a href="/index.html">首页</a><a href="/list.html">买车</a><a href="/ai.html">AI选车</a>
+  <a href="/profile.html">个人中心</a><a href="/admin/index.html" class="gz-nav-sell">后台管理</a>
+</div></div>
+
 <div class="lu-main">
-<div class="lu-form-wrap"><h2>用户注册</h2>
+<div class="gz-form-wrap"><h2>用户注册</h2>
 <form id="luForm">
-<div class="lu-field"><label>用户名</label><input id="luUsername" placeholder="4-16位字母数字"></div>
-<div class="lu-field"><label>密码</label><input id="luPassword" type="password" placeholder="至少8位"></div>
-<div class="lu-field"><label>手机号</label><input id="luPhone" placeholder="11位手机号"></div>
-<div class="lu-field"><label>邮箱</label><input id="luEmail" placeholder="选填"></div>
-<div class="lu-error" id="luError"></div>
-<button class="lu-btn lu-btn-orange" type="submit">注册</button>
+<div class="gz-field"><label>用户名</label><input id="luUsername" placeholder="4-16位字母数字"></div>
+<div class="gz-field"><label>密码</label><input id="luPassword" type="password" placeholder="至少8位"></div>
+<div class="gz-field"><label>手机号</label><input id="luPhone" placeholder="11位手机号"></div>
+<div class="gz-field"><label>邮箱</label><input id="luEmail" placeholder="选填"></div>
+<div class="gz-error" id="luError"></div>
+<button class="gz-btn gz-btn-green" type="submit">注册</button>
 </form>
-<p class="lu-form-tip">已有账号？<a href="/login.html" style="color:#f26522">去登录</a></p></div></div>
-<div id="luFooter"></div>
+<p class="gz-tip">已有账号？<a href="/login.html" style="color:#f26522">去登录</a></p></div></div>
+<div class="gz-footer"><p>瓜子二手车网站设计与实现 · 高级网页设计I 三级项目</p><p>姓名：鲁家祺　学号：24001010920　参考原型：https://www.guazi.com/</p></div>
 <script src="/js/common.js"></script>
 <script>
 document.getElementById('luForm').onsubmit=async e=>{
@@ -35,6 +45,6 @@ document.getElementById('luForm').onsubmit=async e=>{
  else document.getElementById('luError').textContent=r.message;
 };
 </script>
-<script>luMount('');</script>
+
 </body>
 </html>
