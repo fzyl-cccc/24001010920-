@@ -6,6 +6,10 @@
   var LOGO = '/images/official/img-3c1695fa37.png';
   var shell = document.getElementById('luHeader') || document.getElementById('gzShell');
   if (!shell) return;
+  // 移除官网克隆页自带的头部，避免双重头部
+  document.querySelectorAll('.global-head, .header-tabs-box').forEach(function (el) {
+    if (!shell.contains(el)) el.remove();
+  });
 
   var headerHTML =
     '<div class="screen-wrap"><div class="global-head"><div class="head-content">' +
@@ -18,13 +22,13 @@
     '<div class="user-shortcut"><ul class="nav list-style-none">' +
     '<li><img alt="Global" width="16" height="16" src="/images/official/img-69f730aff2.png"><span>Global</span></li>' +
     '<li><img alt="小程序" width="16" height="16" src="/images/official/img-f2bae0a00a.png"><span>小程序</span></li>' +
-    '<li><a class="nav-item--link" href="/login.html"><img alt="我要卖车" width="16" height="16" src="/images/official/img-6ad273033d.png"><span>我要卖车</span></a></li>' +
+    '<li><a class="nav-item--link" href="/gujia.html"><img alt="我要卖车" width="16" height="16" src="/images/official/img-6ad273033d.png"><span>我要卖车</span></a></li>' +
     '</ul></div>' +
     '<div class="user-login" id="shellLogin">登录</div>' +
     '</div></div></div>' +
     '<div class="header-tabs-box"><nav class="header-tabs">' +
     '<a class="header-tabs-item" href="/index.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">首页</span></div></a>' +
-    '<a class="header-tabs-item" href="/list.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">买车</span></div></a>' +
+    '<a class="header-tabs-item" href="/dl.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">买车</span></div></a>' +
     '<a class="header-tabs-item" href="/ai.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">AI选车</span></div></a>' +
     '<a class="header-tabs-item" href="/profile.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">个人中心</span></div></a>' +
     '<a class="header-tabs-item" href="/admin/index.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">后台管理</span></div></a>' +
