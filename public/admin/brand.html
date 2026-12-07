@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>品牌管理 - 瓜子二手车</title>
-<link rel="stylesheet" href="/css/lujiaqi.css">
+<link rel="stylesheet" href="/css/official.css">
+<link rel="stylesheet" href="/css/project-ext.css">
 </head>
 <body>
 <!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
@@ -19,6 +20,7 @@
 <div class="lu-toolbar"><button class="lu-btn lu-btn-orange" id="luAdd">新增品牌</button></div>
 <table class="lu-admin-table"><thead><tr><th>ID</th><th>品牌名称</th><th>首字母</th><th>排序</th><th>操作</th></tr></thead><tbody id="luBody"></tbody></table></div></div>
 <div id="luFooter"></div>
+<script src="/js/site-shell.js"></script>
 <script src="/js/common.js"></script>
 <script>
 async function load(){const d=await luFetch('/api/admin/brands');document.getElementById('luBody').innerHTML=d.data.map(b=>`<tr><td>${b.id}</td><td>${b.name}</td><td>${b.initial}</td><td>${b.sort}</td><td><button onclick="edit(${b.id},'${b.name}')">编辑</button> <button onclick="del(${b.id})">删除</button></td></tr>`).join('');}
