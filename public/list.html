@@ -4,24 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>二手车列表-瓜子二手车</title>
-<link rel="stylesheet" href="/css/guazi-official.css">
+<link rel="stylesheet" href="/css/official.css">
+<link rel="stylesheet" href="/css/project-ext.css">
 </head>
 <body>
+<div id="gzShell"></div>
 <!-- 姓名：鲁家祺  学号：24001010920  时间：2026-11 -->
 <!-- 车源列表页：参考瓜子官网买车页模板 -->
 
-<div class="gz-utilbar"><div class="gz-utilbar-inner">
-  <a class="gz-logo" href="/index.html"><img src="/images/logo-official.png" alt="瓜子二手车"></a>
-  <span class="gz-city"><b>沈阳</b> ▾</span>
-  <div class="gz-search"><input id="gzTopKw" placeholder="搜索你想要的车型"></div>
-  <div class="gz-util-right"><span>Global</span><span>小程序</span><span>下载APP</span><a href="/login.html" class="gz-login">登录</a></div>
-</div></div>
-<div class="gz-navbar"><div class="gz-navbar-inner">
-  <a href="/index.html">首页</a><a href="/list.html">高价卖车</a>
-  <a href="/list.html" class="active">买车</a><a href="/list.html">直卖场</a>
-  <a href="/about.html">常见问题</a><a href="/about.html">关于我们</a>
-  <a href="/admin/index.html" class="gz-nav-sell">后台管理</a>
-</div></div>
+
 
 <div class="gz-list-layout">
   <aside class="gz-sidebar">
@@ -58,8 +49,9 @@
   </div>
 </div>
 
-<div class="gz-footer"><p>瓜子二手车网站设计与实现 · 高级网页设计I 三级项目</p><p>姓名：鲁家祺　学号：24001010920　参考原型：https://www.guazi.com/</p></div>
 
+
+<script src="/js/site-shell.js"></script>
 <script src="/js/common.js"></script>
 <script>
 let pageNo=1, brand=new URLSearchParams(location.search).get('brand')||'', kw='';
@@ -74,7 +66,6 @@ if(presetPrice){
   document.querySelectorAll('[name=brand]').forEach(el=>el.onchange=()=>{brand=el.value;pageNo=1;load();});
   document.querySelectorAll('[name=price]').forEach(el=>el.onchange=()=>{pageNo=1;load();});
   document.getElementById('gzBtn').onclick=()=>{kw=document.getElementById('gzKw').value.trim();luStorage.addHistory(kw);pageNo=1;load();};
-  document.getElementById('gzTopKw').onkeydown=e=>{if(e.key==='Enter'){location.href='/search.html?kw='+encodeURIComponent(e.target.value);}};
   load();
 })();
 function gzPriceParams(){
@@ -101,5 +92,6 @@ async function load(){
   document.getElementById('gzPager').innerHTML=html;
 }
 </script>
+<div id="gzFooter"></div>
 </body>
 </html>
