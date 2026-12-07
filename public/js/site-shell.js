@@ -61,6 +61,6 @@
   if (footer) {
     footer.className = 'gz-footer';
     footer.innerHTML = '<p>瓜子二手车网站设计与实现 · 高级网页设计I 三级项目</p>' +
-      '<p>姓名：鲁家祺　学号：24001010920　参考原型：<a href="https://www.guazi.com/">https://www.guazi.com/</a></p>';
+      '<p>姓名：鲁家祺　学号：24001010920　参考原型：www.guazi.com</p>';
   }
 })();
