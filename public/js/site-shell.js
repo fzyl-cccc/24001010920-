@@ -28,7 +28,9 @@
     '</div></div></div>' +
     '<div class="header-tabs-box"><nav class="header-tabs">' +
     '<a class="header-tabs-item" href="/index.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">首页</span></div></a>' +
+    '<a class="header-tabs-item" href="/gujia.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">高价卖车</span></div></a>' +
     '<a class="header-tabs-item" href="/dl.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">买车</span></div></a>' +
+    '<a class="header-tabs-item" href="/zhimai-detail.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">直卖场</span></div></a>' +
     '<a class="header-tabs-item" href="/ai.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">AI选车</span></div></a>' +
     '<a class="header-tabs-item" href="/profile.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">个人中心</span></div></a>' +
     '<a class="header-tabs-item" href="/admin/index.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">后台管理</span></div></a>' +
@@ -43,6 +45,8 @@
     var label = a.querySelector('.header-tabs-item-label');
     if (label) label.classList.remove('header-tabs-item-label--active');
     if ((path.indexOf('list') >= 0 || path.indexOf('detail') >= 0) && a.textContent.indexOf('买车') >= 0 ||
+        path.indexOf('gujia') >= 0 && a.textContent.indexOf('高价卖车') >= 0 ||
+        path.indexOf('zhimai') >= 0 && a.textContent.indexOf('直卖场') >= 0 ||
         path.indexOf('index') >= 0 && a.textContent.indexOf('首页') >= 0 ||
         path.indexOf('ai') >= 0 && a.textContent.indexOf('AI') >= 0 ||
         path.indexOf('profile') >= 0 && a.textContent.indexOf('个人') >= 0 ||
