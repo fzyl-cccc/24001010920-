@@ -6,9 +6,12 @@
   var LOGO = '/images/official/img-3c1695fa37.png';
   var shell = document.getElementById('luHeader') || document.getElementById('gzShell');
   if (!shell) return;
-  // 移除官网克隆页自带的头部，避免双重头部
-  document.querySelectorAll('.global-head, .header-tabs-box').forEach(function (el) {
+  // 移除官网克隆页自带的头部与弹窗遮罩，避免双重头部
+  document.querySelectorAll('.global-head, .header-tabs-box, .user-shortcut, .comp-mask').forEach(function (el) {
     if (!shell.contains(el)) el.remove();
+  });
+  Array.prototype.forEach.call(document.body.children, function (el) {
+    if (el !== shell && el.tagName === 'DIV' && !el.id && !el.className && el.textContent.trim() === '登录') el.remove();
   });
 
   var headerHTML =
