@@ -31,11 +31,29 @@
     '<a class="header-tabs-item" href="/gujia.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">高价卖车</span></div></a>' +
     '<a class="header-tabs-item" href="/dl.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">买车</span></div></a>' +
     '<a class="header-tabs-item" href="/zhimai-detail.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">直卖场</span></div></a>' +
-    '<a class="header-tabs-item" href="/question.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">常见问题</span></div></a>' +
+    '<div class="header-tabs-item gz-faq-nav"><div class="header-tabs-item-text"><span class="header-tabs-item-label">常见问题</span></div>' +
+    '<div class="gz-faq-dropdown">' +
+    '<a href="/question-ptms.html">平台模式</a>' +
+    '<a href="/question-mcjylc.html">卖车交易流程</a>' +
+    '<a href="/question-fysm.html">费用说明</a>' +
+    '<a href="/question-xnyesh.html">新能源二手车</a>' +
+    '</div></div>' +
     '<a class="header-tabs-item" href="/aboutus.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">关于我们</span></div></a>' +
     '</nav></div></div>';
 
   shell.innerHTML = headerHTML;
+
+  // 常见问题下拉样式
+  if (!document.getElementById('gzFaqStyle')) {
+    var st = document.createElement('style');
+    st.id = 'gzFaqStyle';
+    st.textContent = '.gz-faq-nav{position:relative}' +
+      '.gz-faq-nav .gz-faq-dropdown{display:none;position:absolute;top:100%;left:0;min-width:168px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:6px 0;z-index:999}' +
+      '.gz-faq-nav:hover .gz-faq-dropdown{display:block}' +
+      '.gz-faq-dropdown a{display:block;padding:11px 22px;font-size:15px;color:#303745;text-decoration:none;text-align:center;white-space:nowrap}' +
+      '.gz-faq-dropdown a:hover{background:#eafaf3;color:#009b3f}';
+    document.head.appendChild(st);
+  }
 
   // 高亮当前导航
   var path = location.pathname;
