@@ -154,3 +154,17 @@ ul { list-style:none; }
 .lu-btn { border:0; border-radius:5px; padding:11px 24px; cursor:pointer; font-size:14px; display:inline-block; }
 .lu-btn-orange { background:#009b3f; color:#fff; }
 .lu-btn-ghost { background:#fff; border:1px solid #009b3f; color:#009b3f; }
+
+/* ===== 列表页（list.html）与官网一致的两栏布局 ===== */
+.gz-list-layout { max-width:1200px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns:240px 1fr; gap:16px; align-items:start; }
+.gz-sidebar { background:#fff; border-radius:8px; padding:18px; height:fit-content; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+.gz-sidebar h3 { font-size:15px; color:#303745; margin-bottom:8px; }
+.gz-filter-group { border-top:1px solid #eef0f4; padding:12px 0; font-size:13px; color:#5f6670; }
+.gz-filter-group label { display:block; padding:5px 0; cursor:pointer; }
+.gz-list-main { background:#fff; border-radius:8px; padding:18px; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+.gz-sort { display:flex; gap:18px; font-size:13px; color:#5f6670; padding:10px 0; border-bottom:1px solid #eef0f4; margin-bottom:14px; }
+.gz-sort span { cursor:pointer; }
+.gz-sort span.active { color:#009b3f; font-weight:bold; }
+.gz-cars { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+@media (max-width:1100px){ .gz-cars { grid-template-columns:repeat(3,1fr); } .gz-list-layout { grid-template-columns:220px 1fr; } }
+@media (max-width:820px){ .gz-cars { grid-template-columns:repeat(2,1fr); } .gz-list-layout { grid-template-columns:1fr; } }
