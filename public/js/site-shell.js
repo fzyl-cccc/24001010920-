@@ -31,9 +31,8 @@
     '<a class="header-tabs-item" href="/gujia.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">高价卖车</span></div></a>' +
     '<a class="header-tabs-item" href="/dl.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">买车</span></div></a>' +
     '<a class="header-tabs-item" href="/zhimai-detail.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">直卖场</span></div></a>' +
-    '<a class="header-tabs-item" href="/ai.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">AI选车</span></div></a>' +
-    '<a class="header-tabs-item" href="/profile.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">个人中心</span></div></a>' +
-    '<a class="header-tabs-item" href="/admin/index.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">后台管理</span></div></a>' +
+    '<a class="header-tabs-item" href="/question.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">常见问题</span></div></a>' +
+    '<a class="header-tabs-item" href="/aboutus.html"><div class="header-tabs-item-text"><span class="header-tabs-item-label">关于我们</span></div></a>' +
     '</nav></div></div>';
 
   shell.innerHTML = headerHTML;
@@ -44,13 +43,12 @@
     a.classList.remove('header-tabs-item--active');
     var label = a.querySelector('.header-tabs-item-label');
     if (label) label.classList.remove('header-tabs-item-label--active');
-    if ((path.indexOf('list') >= 0 || path.indexOf('detail') >= 0) && a.textContent.indexOf('买车') >= 0 ||
+    if ((path.indexOf('list') >= 0 || path.indexOf('dl') >= 0 || (path.indexOf('detail') >= 0 && path.indexOf('zhimai') < 0)) && a.textContent.indexOf('买车') >= 0 ||
         path.indexOf('gujia') >= 0 && a.textContent.indexOf('高价卖车') >= 0 ||
         path.indexOf('zhimai') >= 0 && a.textContent.indexOf('直卖场') >= 0 ||
         path.indexOf('index') >= 0 && a.textContent.indexOf('首页') >= 0 ||
-        path.indexOf('ai') >= 0 && a.textContent.indexOf('AI') >= 0 ||
-        path.indexOf('profile') >= 0 && a.textContent.indexOf('个人') >= 0 ||
-        path.indexOf('admin') >= 0 && a.textContent.indexOf('后台') >= 0) {
+        path.indexOf('question') >= 0 && a.textContent.indexOf('常见问题') >= 0 ||
+        path.indexOf('aboutus') >= 0 && a.textContent.indexOf('关于我们') >= 0) {
       a.classList.add('header-tabs-item--active');
       if (label) label.classList.add('header-tabs-item-label--active');
     }
